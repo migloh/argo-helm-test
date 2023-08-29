@@ -3,14 +3,21 @@
     - docker:dind
   stages:
     - build
+    - package
     - deploy
-  build:
-    stage: build
-    script:
-    - echo "$CI_REGISTRY_PASSWORD" | docker login -u "$CI_REGISTRY_USER" "$CI_REGISTRY" --password-stdin
-    - docker build -t "$CI_REGISTRY_IMAGE:$CI_COMMIT_REF_NAME" .
-    - docker push "$CI_REGISTRY_IMAGE:$CI_COMMIT_REF_NAME"
+  # build:
+  #   stage: build
+  #   script:
+  #   - echo "$CI_REGISTRY_PASSWORD" | docker login -u "$CI_REGISTRY_USER" "$CI_REGISTRY" --password-stdin
+  #   - docker build -t "$CI_REGISTRY_IMAGE:$CI_COMMIT_REF_NAME" .
+  #   - docker push "$CI_REGISTRY_IMAGE:$CI_COMMIT_REF_NAME"
   
+  package:
+    stage: package
+    image: alpine/helm
+    script:
+      - echo "Packaging helm chart..."
+
 #   deploy:
 #     stage: deploy
 #     script:
