@@ -15,10 +15,9 @@
   package:
     stage: package
     script:
-    - echo "Packaging helm chart..." ${CI_PROJECT_DIR}
-    - ls ${CI_PROJECT_DIR}
-    - ls ${CI_PROJECT_DIR}/mychart
-    - docker run -v ${CI_PROJECT_DIR}/:/apps/ -v ${CI_PROJECT_DIR}/mychart/Chart.yaml:/apps/mychart/Chart.yaml alpine/helm template /apps/mychart
+    - echo "Packaging helm chart..."
+    - apk add helm
+    - helm package mychart
     - apk add curl
     - curl --request POST \
      --form 'chart=@mychart-0.1.0.tgz' \
