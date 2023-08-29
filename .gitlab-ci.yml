@@ -16,7 +16,7 @@
     stage: package
     script:
     - echo "Packaging helm chart..." ${CI_PROJECT_DIR}
-    - env
+    - ls
     - docker run -v "${CI_PROJECT_DIR}":/apps -w /apps alpine/helm package mychart
     - apk add curl
     - curl --request POST \
