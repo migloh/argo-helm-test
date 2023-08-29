@@ -18,8 +18,7 @@
     - echo "Packaging helm chart..." ${CI_PROJECT_DIR}
     - ls ${CI_PROJECT_DIR}
     - ls ${CI_PROJECT_DIR}/mychart
-    - docker run -v ${CI_PROJECT_DIR}/:/apps/ -v ${CI_PROJECT_DIR}/mychart/Chart.yaml:/apps/mychart/Chart.yaml \
-      alpine/helm package /apps/mychart/
+    - docker run -v ${CI_PROJECT_DIR}/:/apps/ -v ${CI_PROJECT_DIR}/mychart/Chart.yaml:/apps/mychart/Chart.yaml alpine/helm package /apps/mychart/
     - apk add curl
     - curl --request POST \
      --form 'chart=@mychart-0.1.0.tgz' \
