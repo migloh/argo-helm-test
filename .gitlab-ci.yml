@@ -16,7 +16,7 @@
     stage: package
     script:
     - echo "Packaging helm chart..."
-    - docker run -it -v $PWD:/apps -w /apps alpine/helm package mychart
+    - docker run -v $PWD:/apps -w /apps alpine/helm package mychart
     - apk add curl
     - curl --request POST \
      --form 'chart=@mychart-0.1.0.tgz' \
