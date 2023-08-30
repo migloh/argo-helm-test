@@ -4,6 +4,8 @@ metadata:
   name: {{ include "nodedeployapi.fullname" . }}
   labels:
     {{- include "nodedeployapi.labels" . | nindent 4 }}
+  annotations:
+        timestamp: "{{ .Values.timestamp }}"
 spec:
   {{- if not .Values.autoscaling.enabled }}
   replicas: {{ .Values.replicaCount }}
