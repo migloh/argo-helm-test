@@ -16,8 +16,8 @@ fullnameOverride: ""
 
 imageCredentials:
   registry: registry.gitlab.com/hieupvtsdv1/pnh-nodejsmysql
-  username: gitlab+deploy-token-2392554
-  password: js4JBChzjXZ8EGd7N-Lk
+  username: gitlab+deploy-token-2402814
+  password: Kz3VGnu_3B_v93ruiyz1
   email: hieu.pham.1001.uet@gmail.com
 
 
@@ -54,14 +54,48 @@ ingress:
     # kubernetes.io/ingress.class: nginx
     # kubernetes.io/tls-acme: "true"
   hosts:
-    - host: abc.com
+    - host: blog.emnhai.store
       paths:
         - path: /
           pathType: Prefix
   tls:
-   - secretName: chart-example-tls
-     hosts:
-       - abc.com
+    - secretName: blog.emnhai.store-tls
+      hosts:
+        - blog.emnhai.store
+  secrets:
+    - name: blog.emnhai.store-tls
+      key: | 
+        -----BEGIN PRIVATE KEY-----
+        MIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQg58lJF+AsCPXdIoqS
+        YOSkWn5YHiFmz1fxlsy6QOVbbqihRANCAASmQwxOKGIoz3152i6oBz3GKMch5oL6
+        4pYshbmQYoufC1PoGJNHk7ABtS/L1DeLbPN8bnjtcbFtodVyX9zZOd3B
+        -----END PRIVATE KEY-----
+      certificate: |
+        -----BEGIN CERTIFICATE-----
+        MIIEIjCCAwqgAwIBAgISBKuHnQCQ4ECdSvHJFzAxPeNMMA0GCSqGSIb3DQEBCwUA
+        MDIxCzAJBgNVBAYTAlVTMRYwFAYDVQQKEw1MZXQncyBFbmNyeXB0MQswCQYDVQQD
+        EwJSMzAeFw0yMzA2MjUwMjE4MzNaFw0yMzA5MjMwMjE4MzJaMBwxGjAYBgNVBAMT
+        EWJsb2cuZW1uaGFpLnN0b3JlMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEpkMM
+        TihiKM99edouqAc9xijHIeaC+uKWLIW5kGKLnwtT6BiTR5OwAbUvy9Q3i2zzfG54
+        7XGxbaHVcl/c2TndwaOCAhEwggINMA4GA1UdDwEB/wQEAwIHgDAdBgNVHSUEFjAU
+        BggrBgEFBQcDAQYIKwYBBQUHAwIwDAYDVR0TAQH/BAIwADAdBgNVHQ4EFgQUC+oC
+        0S6gRHngtzbAI+VBJMpPYhMwHwYDVR0jBBgwFoAUFC6zF7dYVsuuUAlA5h+vnYsU
+        wsYwVQYIKwYBBQUHAQEESTBHMCEGCCsGAQUFBzABhhVodHRwOi8vcjMuby5sZW5j
+        ci5vcmcwIgYIKwYBBQUHMAKGFmh0dHA6Ly9yMy5pLmxlbmNyLm9yZy8wHAYDVR0R
+        BBUwE4IRYmxvZy5lbW5oYWkuc3RvcmUwEwYDVR0gBAwwCjAIBgZngQwBAgEwggEC
+        BgorBgEEAdZ5AgQCBIHzBIHwAO4AdAC3Pvsk35xNunXyOcW6WPRsXfxCz3qfNcSe
+        HQmBJe20mQAAAYjwj3V/AAAEAwBFMEMCIG7TGchOF4qFjeBM7coBLuU38sykFdlO
+        0MR43R8khSo5Ah9tupPU9sZzjEMtJpsy2f7dEmiuBC4QL+9I8ZxoSVwTAHYA6D7Q
+        2j71BjUy51covIlryQPTy9ERa+zraeF3fW0GvW4AAAGI8I92EQAABAMARzBFAiEA
+        /lYkdIkFu3MyRbI96rq+gwaHnbpxQSeGIZ5qKVtDQrwCIDQKAxEegYyx/M/McS+l
+        GEs6oEJVRJSFrn8+xbFb1LI/MA0GCSqGSIb3DQEBCwUAA4IBAQBoNWUCozR6SxdL
+        8mKZ3wkqSZKhWxwtcMqCff/lyth7Ow9HBT0UhtpTZbakvfdWsg1MXdco0JNA/hVo
+        GM9uvIT2DADp+B4VIBLXipLoi054iOHNBTfbrJlGs7vfHHOe3j8pVOwNUIG/m11o
+        Ttq+4/un7g1hEGemkSEiX15v9l29AeWZUdtSAevnmo7X8k2xGN7AAqhKUVvoGwB5
+        n5rWfDk1DYuSoHAyfsWBcpd9OmHt6gnGm30RGOmaGeWdaexgcIb+PDcFcuShhzwY
+        RHjxaVvQqdBVs1ziV9ZymmfzwU1gGDroG0hg0Q68/zrxUMr+69chUCWrxdZrKeCs
+        Ri0rkL23
+        -----END CERTIFICATE-----
 
 resources: {}
   # We usually recommend not to specify default resources and to leave this as a conscious
