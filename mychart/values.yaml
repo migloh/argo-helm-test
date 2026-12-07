@@ -5,20 +5,20 @@
 replicaCount: 1
 
 image:
-  repository: registry.gitlab.com/hieupvtsdv1/pnh-nodejsmysql
+  repository: registry.gitlab.com/xzhoang/nodejsmysql
   pullPolicy: Always
   # Overrides the image tag whose default is the chart appVersion.
-  tag: "main"
+  tag: "latest"
 
 imagePullSecrets: [{"name": "registry-pnh-secret"}]
 nameOverride: ""
 fullnameOverride: ""
 
 imageCredentials:
-  registry: registry.gitlab.com/hieupvtsdv1/pnh-nodejsmysql
-  username: gitlab+deploy-token-2402814
-  password: Kz3VGnu_3B_v93ruiyz1
-  email: hieu.pham.1001.uet@gmail.com
+  registry: registry.gitlab.com/xzhoang/nodejsmysql
+  username: nodejspnh
+  password: bEEJbPKZYsJ6Hxbq2YvN
+  email: tuannh@pnh.com.vn
 
 
 serviceAccount:
@@ -46,6 +46,8 @@ securityContext: {}
 service:
   type: NodePort
   port: 3000
+  targetPort: 3000
+  nodePort: 30080
 
 ingress:
   enabled: true
@@ -54,16 +56,16 @@ ingress:
     # kubernetes.io/ingress.class: nginx
     # kubernetes.io/tls-acme: "true"
   hosts:
-    - host: blog.emnhai.store
+    - host: ingress-demo.abecresearch.online
       paths:
         - path: /
           pathType: Prefix
   tls:
-    - secretName: blog.emnhai.store-tls
+    - secretName: phpsecret 
       hosts:
-        - blog.emnhai.store
+        - ingress-demo.abecresearch.online
   secrets:
-    - name: blog.emnhai.store-tls
+    - name: phpsecret 
 
 resources: {}
   # We usually recommend not to specify default resources and to leave this as a conscious
@@ -92,7 +94,7 @@ affinity: {}
 
 
 database:
-  db_host: "172.16.69.232"
+  db_host: "172.31.35.116"
   db_user: "root"
-  db_pass: "123456"
+  db_pass: "a123456"
   db_type: "mysql"
